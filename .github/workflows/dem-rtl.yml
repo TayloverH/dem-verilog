@@ -1,0 +1,47 @@
+name: DEM RTL (generate + lint)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python3 -m pip install pytest
+      - name: Run tests
+        run: python3 -m pytest -q
+
+  dwa-dem:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        elements: [4, 8, 16]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: Generate DWA DEM
+        run: |
+          python3 scripts/generate_dwa_dem.py \
+            --elements ${{ matrix.elements }} \
+            --output rtl/dwa_dem_g${{ matrix.elements }}.sv
+
+      - name: Lint (Verilator)
+        run: |
+          verilator --lint-only -Wall rtl/dwa_dem_g${{ matrix.elements }}.sv

@@ -1,0 +1,12 @@
+---
+description: SystemVerilog RTL style and DEM-specific patterns for this repo
+globs: rtl/**/*.sv
+alwaysApply: false
+---
+
+# RTL conventions
+
+- **Ports**: `clk`, `rst_n`, then functional ports; use `logic` for SV nets.
+- **Reset**: asynchronous active-low `rst_n` clearing sequential state only; avoid resetting large datapaths unless required.
+- **DWA pointer**: `ptr` width `$clog2(N)` or `$clog2(N+1)` consistent with generator; wrap with `% N` or equivalent explicit logic.
+- **Lint**: designs must pass `verilator --lint-only -Wall` for included files.

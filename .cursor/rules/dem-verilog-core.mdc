@@ -1,0 +1,11 @@
+---
+description: DEM Verilog project scope, Cursor control, and workflow expectations
+alwaysApply: true
+---
+
+# DEM Verilog (project)
+
+- **Goal**: synthesizable **dynamic element matching** RTL (DAC unit-element scrambling), starting with **DWA** in `scripts/generate_dwa_dem.py` and outputs under `rtl/`.
+- **Tooling**: prefer **SystemVerilog** compatible with **Verilator** lint. Do not introduce vendor-locked primitives unless the user asks.
+- **Generation**: when changing behavior or parameters, update the **Python generator** (or add a new script) and regenerate RTL; keep outputs **deterministic**.
+- **Review**: match header comments and naming in existing `rtl/*.sv`. Use `clk` active high, `rst_n` active low unless the user specifies otherwise.
